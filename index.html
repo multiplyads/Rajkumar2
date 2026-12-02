@@ -30,6 +30,43 @@ h1{font-size:clamp(20px,5.2vw,24px);line-height:1.2;letter-spacing:.2px;font-wei
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes floatIcon{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media(max-width:360px){.page{padding:18px 12px}.panel{padding:16px 13px 19px;border-radius:27px}.profile-wrap{width:104px;height:104px;margin-bottom:20px}h1{margin-bottom:17px}.feature{min-height:43px;padding:9px 0}.features{margin-bottom:18px}.join{min-height:52px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+
+/* Mobile-first refinements */
+html, body { width:100%; max-width:100%; overflow-x:hidden; }
+body { min-width:0; }
+.page { width:100%; max-width:430px; padding-left:clamp(12px,4.5vw,18px); padding-right:clamp(12px,4.5vw,18px); }
+.panel { min-width:0; width:100%; overflow-wrap:anywhere; }
+.feature span:last-child { min-width:0; overflow-wrap:anywhere; }
+.agency-credit, .footer-links { min-width:0; }
+.agency-name { overflow-wrap:anywhere; }
+.telegram-float { right:max(12px,calc((100vw - 430px)/2 + 12px)); bottom:calc(14px + env(safe-area-inset-bottom)); }
+@media (max-width:390px) {
+  .page { padding:16px 12px calc(18px + env(safe-area-inset-bottom)); }
+  .panel { padding:16px 13px 19px; border-radius:26px; }
+  .profile-wrap { width:96px; height:96px; margin-bottom:18px; }
+  h1 { font-size:clamp(18px,5.3vw,21px); margin-bottom:17px; }
+  .features { padding:0 2px; margin-bottom:17px; }
+  .feature { gap:9px; min-height:0; padding:10px 0; font-size:13px; line-height:1.35; }
+  .emoji { width:19px; flex-basis:19px; font-size:15px; }
+  .intro { font-size:13px; line-height:1.4; }
+  .join { min-height:50px; padding:12px; font-size:15px; }
+  .hindi { font-size:12px; margin:10px 0 15px; }
+  .agency-credit { padding:9px 8px; gap:6px; }
+  .agency-name { font-size:11px; }
+  .footer-links { font-size:9px; gap:4px 7px; }
+  .meta-note { font-size:8px; }
+  .telegram-float { width:48px; height:48px; }
+}
+@media (max-width:340px) {
+  .panel { padding-left:11px; padding-right:11px; }
+  .feature { font-size:12px; gap:7px; }
+  .join { font-size:14px; }
+  .agency-icon { width:21px; height:21px; flex-basis:21px; }
+}
+@media (max-height:700px) and (min-width:391px) {
+  .page { justify-content:flex-start; padding-top:16px; }
+}
+
 </style>
 </head><body>
 <main class="page"><section class="panel" aria-label="Trader Munafa educational community">
